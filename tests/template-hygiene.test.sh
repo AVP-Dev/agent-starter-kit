@@ -8,7 +8,12 @@ fail() {
   exit 1
 }
 
-for path in .gitignore .github/workflows/verification.yml AGENTS.md README.md docs/architecture.md docs/lifecycle.md docs/theme-tokens.md docs/verification.md scripts/init-project.sh scripts/verify-project.sh scripts/security-scan.sh; do
+for path in .gitignore .github/workflows/verification.yml AGENTS.md README.md CHANGELOG.md LICENSE \
+  docs/agent-routing.md docs/architecture.md docs/decisions.md docs/design-manifest-template.md \
+  docs/glossary.md docs/lifecycle.md docs/onboarding-protocol.md docs/project-structure.md \
+  docs/state.md docs/theme-tokens.md docs/verification.md docs/verification-profile.example.tsv \
+  scripts/init-project.sh scripts/verify-project.sh scripts/security-scan.sh scripts/verification-profile.tsv \
+  tests/template-hygiene.test.sh tests/verification-tools.test.sh; do
   [ -e "$ROOT/$path" ] || fail "missing required file: $path"
 done
 

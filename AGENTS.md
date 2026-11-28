@@ -15,6 +15,8 @@ For an existing project, rely on the code, accepted contracts, and working check
 
 ## Mandatory boundaries
 
+The human approvals in this section form the Confirmation Gate. Technical verification does not substitute for explicit approval.
+
 | Zone | Authority |
 |---|---|
 | Zone 1 | The agent implements reversible changes within the accepted contract. |

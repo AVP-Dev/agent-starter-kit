@@ -45,6 +45,10 @@ agent-starter-kit/
 │   ├── verify-project.sh          # Project-local verification profile dispatcher
 │   ├── security-scan.sh           # Dependency-free secret baseline scanner
 │   └── verification-profile.tsv   # This kit's runnable gate; not copied to targets
+├── tests/
+│   ├── template-hygiene.test.sh    # Template, language, and CI consistency checks
+│   └── verification-tools.test.sh # Installer and verification-tool regression tests
+├── LICENSE                        # License terms
 ├── CHANGELOG.md                   # Kit version history and releases
 └── README.md                      # Project documentation
 ```
@@ -66,6 +70,19 @@ agent-starter-kit/
 ## ⚡ Automated Onboarding (Zero-Friction Setup)
 
 You **do not need to write project descriptions manually**. The agent inspects your repository and synthesizes the necessary standards following [docs/onboarding-protocol.md](docs/onboarding-protocol.md). The same protocol supports manual completion, automatic brownfield discovery, and greenfield interviewing.
+
+### Quick start
+
+Requirements: Bash, Git, and standard command-line utilities (`find`, `grep`, `cp`, etc.). Python 3 is used by the kit's GitHub Actions Markdown-link check, not by the installer or dispatcher.
+
+```bash
+git clone https://github.com/AVP-Dev/agent-starter-kit.git
+cd agent-starter-kit
+./scripts/verify-project.sh
+./scripts/init-project.sh --dry-run /path/to/your-project
+```
+
+Use a published tag when a reproducible kit version is required. Review the dry run, then run the installer without `--dry-run` to add missing files. The installer prepares templates; the agent performs repository discovery and completes the project-specific instructions and verification profile.
 
 ### Scenario A: Standalone Kit on Your Machine
 
@@ -94,11 +111,31 @@ The script only adds missing files, never overwrites existing project data, and 
 
 Then run the onboarding prompt from the protocol. Brownfield projects are scanned automatically; greenfield projects receive only the minimum necessary interview. The target receives the generic dispatcher, secret scanner and profile template, while the active profile is generated from its manifests. The kit workflow applies to this repository. Integrate target checks through its own CI. `--update` is intended only for an existing project and never creates a new target directory.
 
+`--update` adds missing files only; it does not replace older copies. Existing files, including `CLAUDE.md` and the active verification profile, remain untouched by the installer. Review and reconcile older instructions with an agent when upgrading.
+
 ### Scenario C: Manual or Incremental Update
 
 The agent preserves project-specific sections in `AGENTS.md`, adds only applicable guidance, and reports every preserved or created file. Existing documents, tests, configuration, secrets, and manual values are never silently replaced.
 
 ---
+
+## Verification and acceptance
+
+The target project defines its own checks in `scripts/verification-profile.tsv` using the supplied example profile; the kit's active profile and CI workflow are not installed into target projects.
+
+```bash
+./scripts/verify-project.sh --list
+./scripts/verify-project.sh --dry-run
+./scripts/verify-project.sh --only static,security
+./scripts/verify-project.sh --diagnostic
+./scripts/verify-project.sh
+```
+
+The full Acceptance Gate requires an unfiltered run with at least one required check and all required checks passing. Optional failures are warnings; invalid profiles or selection errors return exit code 2, and required check failures return 1. Partial, diagnostic, listing, and dry-run modes are not full acceptance.
+
+The starter kit itself runs four required checks: shell syntax, verification-tool regression tests, template hygiene (including English-only text), and the secret baseline. GitHub Actions repeats the profile and checks relative Markdown links and checkout cleanliness. The secret baseline is heuristic, not a substitute for project-selected security tooling.
+
+See the [verification policy](docs/verification.md) for profile syntax, evidence, and release requirements.
 
 ## Example Technology Choices
 
