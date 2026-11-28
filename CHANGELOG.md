@@ -8,6 +8,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2026.5.0] - 2026-11-29
+
 ### Added
 
 - English-only template hygiene check to prevent Cyrillic regressions in maintained documents, scripts, and tests.
