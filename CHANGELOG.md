@@ -10,11 +10,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- English-only template hygiene check to prevent Cyrillic regressions in maintained documents, scripts, and tests.
 - Application lifecycle policy for stable contracts, operational stages, migrations, recovery, technical debt and deprecation.
 - Design evolution, runtime limits and bounded agent work budgets.
 
 ### Changed
 
+- Align README, onboarding, glossary, historical ADR precedence, design checklist, and theme examples with the current project-local verification and risk-based workflow.
 - Adopted English as the sole maintained language for documentation, agent instructions, templates, CLI output, and examples; removed the legacy Russian README.
 - Made file size, report length, routing, and documentation effort proportional to the project and task.
 - Made the Claude Code import opt-in with `--with-claude`. Existing instruction files are preserved.

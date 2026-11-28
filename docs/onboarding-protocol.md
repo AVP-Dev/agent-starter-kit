@@ -31,8 +31,11 @@ Options:
 - `--dry-run` — show what will be added without making changes;
 - `--yes` — create a missing target directory without an interactive prompt;
 - `--update` — update an existing project: safely add only missing files and report which existing files were preserved. This mode rejects nonexistent paths.
+- `--with-claude` — create a missing `CLAUDE.md` with an `@AGENTS.md` import; never edit an existing file.
 
 The script preserves existing `AGENTS.md`, `CLAUDE.md`, `.gitignore`, `docs/*`, and tools in `scripts/`. It relies on `AGENTS.md` by default. The `--with-claude` flag adds a missing `CLAUDE.md` with an `@AGENTS.md` import for older versions or environments where direct loading is disabled. Symlinks to the `docs/` and `scripts/` directories are rejected. Configure the target project's CI separately.
+
+The script does not scan manifests deeply, execute project checks, generate the active verification profile, or merge updated rules into existing files. These are subsequent agent tasks. The track printed by the installer is a candidate, not a final classification. In update mode the agent must compare existing templates with the new kit and propose any necessary reconciliation before editing.
 
 ## 3. Agent Prompts
 
@@ -228,6 +231,6 @@ Onboarding is complete when:
 - No existing documents have been lost;
 - The existing `CLAUDE.md` is preserved, and when compatibility is requested, the import is added if the file did not yet exist;
 - The user has received a report of what was found and changed;
-- The Verification Gate has been run for the available project commands;
+- The applicable Verification Gate has been run for the available project commands, and results are recorded;
 - `scripts/verification-profile.tsv` has been created from confirmed commands or constraints are explicitly recorded as `blocked`;
 - The operational stage is defined; the full Acceptance Gate contains at least one confirmed required check. If this is impossible, the verification result remains blocked.

@@ -107,10 +107,12 @@ To add a new theme (for example, `Nord`, `Cyberpunk`, or `Corporate Blue`), simp
 
 ## 3. Mapping to Tailwind CSS / Frameworks
 
-In the Tailwind configuration file (`tailwind.config.ts` or v4 CSS variables):
+Choose the mapping appropriate to the installed Tailwind major version. The following examples map the same semantic HSL channels declared above.
+
+### Tailwind v3 (configuration file)
 
 ```typescript
-// Example of token integration in Tailwind v3/v4:
+// Inside theme.extend in tailwind.config.ts:
 colors: {
   background: "hsl(var(--background) / <alpha-value>)",
   foreground: "hsl(var(--foreground) / <alpha-value>)",
@@ -127,8 +129,30 @@ colors: {
     foreground: "hsl(var(--muted-foreground) / <alpha-value>)",
   },
   border: "hsl(var(--border) / <alpha-value>)",
+  ring: "hsl(var(--ring) / <alpha-value>)",
 }
 ```
+
+### Tailwind v4 (CSS-first configuration)
+
+```css
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-border: hsl(var(--border));
+  --color-ring: hsl(var(--ring));
+}
+```
+
+These are partial examples; map every semantic token the project's components consume. See the official [v3 color configuration](https://v3.tailwindcss.com/docs/customizing-colors) and [v4 theme variables](https://tailwindcss.com/docs/theme) documentation.
 
 ---
 

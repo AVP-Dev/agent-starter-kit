@@ -3,6 +3,8 @@
 > Record ALL key engineering decisions made by a human or agreed with an agent in this file.
 > Format: Context → Decision → Invariants → Consequences (+/-).
 
+> **Reading order:** ADR-007 and ADR-008 define the current proportional, risk-based workflow. Earlier decisions retain their historical wording; where their prescriptions conflict, apply the later decision. ADR-005 and ADR-006 define verification and release infrastructure subject to ADR-008's strict acceptance semantics.
+
 ---
 
 ### [2026-11-26] ADR-008. Controlled Evolution and Honest Acceptance
@@ -31,7 +33,7 @@
 
 ### [2026-09-24] ADR-003: Adaptive Agent Routing and Context Control
 **Status:** Accepted; default topology clarified by ADR-004
-**Note:** The description of `single` as the default below is preserved for historical purposes; `orchestrated` from ADR-004 applies to non-trivial tasks.
+**Note:** The historical default below was revised by ADR-004 and then ADR-007. Today select topology according to coupling, risk, available capabilities, and handoff cost.
 **Context:** Agent workflows produce opposite outcomes depending on the size, independence, and repeatability of a task. A universal model scale, swarm by default, or runtime orchestrator would complicate the docs-only starter kit and would not suit projects with differing resources.
 **Decision:**
 1. Retain `Zone 1/2/3` as the only axis of responsibility and risk.
@@ -56,7 +58,7 @@
 ---
 
 ### [2026-09-24] ADR-004: Orchestrator-First Delegation and Checkpointed Long Sessions
-**Status:** Accepted
+**Status:** Accepted; mandatory orchestration and delegation defaults superseded by ADR-007. Checkpointing, bounded handoffs, and evidence requirements remain in force.
 **Context:** The default `single` mode allowed the primary agent to perform substantive work without visibility, accumulate context, and lose the boundaries between independent workers. In long sessions, this increases the risk of duplicated work, conflicts, and uncontrolled context loss.
 **Decision:**
 1. For non-trivial tasks, the primary agent acts as an `orchestrator` and delegates research, design, implementation, and preparation of the result to worker agents.
@@ -113,7 +115,7 @@
 ---
 
 ### [2026-09-11] ADR-002: Tool-Based Verification, Safe Git Synchronization, and the 2026 Stack Update
-**Status:** Accepted; the outdated reference to a removed GitHub integration is clarified below
+**Status:** Accepted with historical prescriptions superseded by ADR-005, ADR-007, and ADR-008. The stack versions are historical examples, not current minimum requirements. Use the actual project commands and dependency versions; remote checks are conditional on integration needs, and Claude compatibility uses an optional import rather than a symlink.
 **Context:** Relying solely on text prompts without tool-based verification leads to context drift and unnoticed regressions. The stack also needed an update (Node.js 24 LTS / Node.js 26 Current, Bun 1.3+, Go 1.27+, Python 3.14, pgvector/HNSW, Docker/Coolify) and alignment across key environments: Gemini Antigravity, Claude Code, OpenAI Codex / GitHub Copilot.
 **Decision:**
 1. Remove outdated monolithic rules `.cursorrules` and `.windsurfrules`. Use the root `AGENTS.md` as the SSOT, with `CLAUDE.md` as a compatible symlink where supported. The file `.github/copilot-instructions.md` was removed in 2026.2.0 and is not a current standard path.
@@ -132,7 +134,7 @@
 ---
 
 ### [2026-09-11] ADR-001: Adoption of the "Skeleton + Pluggable Modules" Standard and Pre-Implementation Manifest
-**Status:** Accepted<br>
+**Status:** Accepted; ADR-007 makes the architecture and design depth proportionate to project needs; ADR-008 defines current approval and acceptance requirements.<br>
 **Context:** The system is developed with autonomous coding agents. Without a strict separation of responsibilities and documented invariants, there is a high risk of architectural degradation, spaghetti code, and loss of control over resilience.<br>
 **Decision:**
 1. Divide the project into a stable foundation (Skeleton: DB, Auth, event bus) and isolated, replaceable modules (Pluggable Modules).

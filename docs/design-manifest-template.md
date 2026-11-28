@@ -85,11 +85,12 @@ export interface ResponsePayload {
 - [ ] **Component evolution:** When patterns are duplicated or boundaries violated, evaluate refactoring instead of adding another local patch.
 
 ## 6. Acceptance Invariants & Automated Verification Gate
-- [ ] Happy path automated test with valid data.
-- [ ] Negative test: external service failure or connection loss.
-- [ ] Negative test: invalid input data (verify the 400 error).
-- [ ] Idempotency test: a repeated request with the same key does not create duplicates.
-- [ ] The deterministic path is defined; an LLM does not replace working logic without an explicit reason.
+Select only applicable scenarios below. Mark non-applicable items `n/a` with a reason; do not waive required project checks or critical invariants.
+- [ ] Happy path test for affected behavior (if applicable).
+- [ ] Negative test: external service failure or connection loss (if affected).
+- [ ] Negative test: invalid input data and the agreed error contract (if input validation is affected).
+- [ ] Idempotency test: a repeated request with the same key does not create duplicates (if retries or duplicate requests are in scope).
+- [ ] Where AI is involved, the deterministic path is defined; an LLM does not replace working logic without an explicit reason.
 - [ ] Existing checks are not weakened to pass the Automated Verification Gate.
 - [ ] Interface test (if there is a UI): applicable states, project viewports, and keyboard navigation.
 - [ ] Automated verification: all applicable required checks have passed; every critical invariant is linked to evidence.

@@ -6,6 +6,8 @@
 
 ## 1. What Coverage Means in the Kit
 
+Terminology: a Verification Gate evaluates applicable checks; the full Acceptance Gate is the unfiltered project-local profile run defined in Section 10, together with evidence for relevant invariants. The Confirmation Gate is separate human authorization for changes identified in AGENTS.md. Passing technical checks never grants that authorization.
+
 Link critical invariants to verifiable evidence: for example, import-boundary checks for module boundaries, contract tests for APIs, constraints and transaction tests for integrity, integration tests for isolation, and migration smoke tests for schemas. Automatable red lines must have required checks; if automation is impossible, specify an explicit manual verification procedure and its result. Lack of evidence does not count as a successful check. Do not change required=1 to required=0 to pass a gate.
 
 Coverage is more than the percentage of lines. For each change, record which verification layers are covered:
@@ -135,7 +137,7 @@ The starter kit provides a universal dispatcher but does not guess the commands 
 
 TSV format: `name<TAB>layer<TAB>required<TAB>command`.
 
-- `name` — a unique check name without spaces;
+- `name` — a unique check name using letters, digits, dots, underscores, or hyphens;
 - `layer` — `static`, `positive`, `negative`, `security`, `regression`, `integration`, or `build`;
 - `required` — `1` for a blocking gate or `0` for a warning;
 - `command` — a command without tabs or secrets, run from the project root.
@@ -144,8 +146,10 @@ The dispatcher runs commands from the profile through `bash -c`, does not inheri
 
 ```bash
 ./scripts/verify-project.sh --list
+./scripts/verify-project.sh --profile path/to/profile.tsv --dry-run
 ./scripts/verify-project.sh --only static,security
 ./scripts/verify-project.sh --dry-run
+./scripts/verify-project.sh --diagnostic
 ./scripts/verify-project.sh
 ```
 

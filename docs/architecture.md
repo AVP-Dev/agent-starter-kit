@@ -11,6 +11,8 @@
 
 This approach is suitable for a project in which multiple modules share system contracts. The example illustrates possible components. Choose storage, queues, audit, themes, and other tools according to project requirements.
 
+All named technologies below are illustrative, not required dependencies. For example, a Go service may use a relational database and an in-process worker instead of Redis/BullMQ; a static site may need neither. Preserve established project contracts and add infrastructure only when justified by actual requirements.
+
 ```
                   ┌────────────────────────────────────────┐
                   │            ARCHITECT (HUMAN)           │
