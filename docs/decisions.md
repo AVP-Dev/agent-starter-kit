@@ -3,9 +3,21 @@
 > Record ALL key engineering decisions made by a human or agreed with an agent in this file.
 > Format: Context → Decision → Invariants → Consequences (+/-).
 
-> **Reading order:** ADR-007 and ADR-008 define the current proportional, risk-based workflow. Earlier decisions retain their historical wording; where their prescriptions conflict, apply the later decision. ADR-005 and ADR-006 define verification and release infrastructure subject to ADR-008's strict acceptance semantics.
+> **Reading order:** ADR-007, ADR-008, and ADR-009 define the current proportional, risk-based workflow. Earlier decisions retain their historical wording; where their prescriptions conflict, apply the later decision. ADR-005 and ADR-006 define verification and release infrastructure subject to ADR-008's strict acceptance semantics.
 
 ---
+
+### [2026-11-30] ADR-009. Sustainable Verification and Durable Project Context
+
+**Status:** Accepted. Clarifies ADR-007 and ADR-008 without weakening their safety or full acceptance semantics.
+
+**Context:** Repeated full suites, overlapping tests, mechanical audits, and duplicated documentation add cost without necessarily improving confidence. Small implementation changes may still alter architectural dependencies and long-term product behavior.
+
+**Decision:** Classify work by impact, preserve canonical architectural decisions and current project state, use targeted checks during implementation, and run full acceptance at the agreed boundary. Reuse valid evidence without bypassing required fresh checks. Prefer tests derived from requirements and failure modes over redundant implementation-shaped tests. Recommend cumulative functional audits at meaningful milestones, checking requirements, assumptions, integration and documentation drift. Record actionable findings by severity and business impact; resume from verified state after long gaps.
+
+**Invariants:** Required project checks, critical security and data invariants, human approval boundaries, and unfiltered full-gate semantics remain intact. A partial result is never full acceptance. Do not add a new runtime, document hierarchy, fixed audit cadence, or mandatory test-count target.
+
+**Consequences:** Less repeated work and more useful long-term evidence; agents must evaluate evidence validity and impact rather than relying on mechanical checklists.
 
 ### [2026-11-26] ADR-008. Controlled Evolution and Honest Acceptance
 
