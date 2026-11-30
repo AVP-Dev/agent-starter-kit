@@ -10,6 +10,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Clarify full-scope completion, research stop conditions, and blocker-specific fallback limits; keep intermediate checkpoints and discretionary audit recommendations from interrupting authorized work.
+
 - Clarify impact-based design and documentation, targeted verification versus full acceptance, evidence reuse, and nonredundant behavior-focused tests.
 - Define cumulative functional audit triggers, risk-based findings triage, and durable project recovery without repetitive repository scans.
 
