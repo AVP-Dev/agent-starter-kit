@@ -10,7 +10,7 @@ Terminology: a Verification Gate evaluates applicable checks; the full Acceptanc
 
 Link critical invariants to verifiable evidence: for example, import-boundary checks for module boundaries, contract tests for APIs, constraints and transaction tests for integrity, integration tests for isolation, and migration smoke tests for schemas. Automatable red lines must have required checks; if automation is impossible, specify an explicit manual verification procedure and its result. Lack of evidence does not count as a successful check. Do not change required=1 to required=0 to pass a gate.
 
-Coverage is more than the percentage of lines. For each change, record which verification layers are covered:
+Coverage is more than the percentage of lines. For each change, select the relevant verification layers; record concise evidence proportional to risk, without a separate report for every layer:
 
 - **Static:** Types, schemas, imports, formatting, and dependency boundaries.
 - **Positive:** The main successful scenario.
@@ -90,6 +90,19 @@ Limit reading to the verification scope. Retry when there is new information, a 
 
 Report, comment, and diff length are guidelines. Preserve material findings and evidence. If the platform limits comment length, include the conclusion and a link to the full report, or split the response into parts if the format permits.
 
+### Check execution and evidence reuse
+
+- During implementation, run the smallest meaningful check for the affected behavior. Expand to direct consumers or integration when the impact warrants it; do not make a full gate an iteration ritual.
+- Establish a baseline when needed to distinguish pre-existing failures; reuse a trustworthy baseline for the same relevant inputs and environment. Do not run a full baseline and full final gate by default.
+- Inspect the active profile before choosing commands. Avoid duplicate commands and overlapping suites that provide no distinct evidence. If a scheduled gate will run a check immediately on the same state, do not run it manually first without a diagnostic reason.
+- Reuse successful evidence while relevant code, transitive dependencies, configuration, fixtures, and environment remain equivalent and the check is deterministic enough for reuse. Rerun affected checks after changes, uncertain evidence, or relevant failures. Required clean-environment or fresh acceptance checks remain mandatory; evidence reuse never relabels a partial run as a full gate.
+- Run the full gate at the agreed acceptance boundary (integration, meaningful milestone, or release), and whenever project policy requires it. A locally verified slice is not full acceptance. If the project requires full acceptance per task, honor that requirement or obtain approval to change it.
+- Prefer concise summaries and bounded failure excerpts; retain full evidence in artifacts when needed. Do not read successful raw logs or repeat checks just to reproduce output.
+
+### Test value, not volume
+
+Choose tests from independently specified requirements, business outcomes, invariants, failure modes, and known regressions, not from the implementation's own algorithm. Reuse or extend existing coverage before adding tests. A single scenario can cover several verification layers. Avoid redundant assertions, tests of incidental implementation details, or mocks that merely confirm the configured mock response. For important behavior, consider whether the test would fail if the relevant defect were reintroduced; use a targeted negative control or known failing case when useful, not a mandatory mutation-testing cycle. Prefer a real boundary or end-to-end probe when mocks cannot establish the claimed behavior. Test verification infrastructure itself when it has meaningful behavior. Do not remove or weaken required coverage to reduce cost; intentional consolidation must preserve evidence and follow the project's approval rules.
+
 ## 7. When Deeper Verification Is Needed
 
 Increase verification depth if:
@@ -104,6 +117,14 @@ Increase verification depth if:
 - A worker's result fails independent verification.
 
 Actions: targeted probe, side research, independent reviewer, increased reasoning, DESIGN manifest update, or human gate. Do not simply repeat the same cycle.
+
+### Cumulative functional audit
+
+Recommend a focused audit after a series of related iterations, a completed substantial feature or milestone, accumulated cross-module changes, or a meaningful architecture change; also perform it on explicit request or when evidence indicates drift. Select the boundary by risk and accumulated change, not a fixed number of edits. Do not audit the entire repository after each patch.
+
+Compare the agreed requirements and accepted decisions with the implemented behavior and actual integration paths. Look for omitted requirements, unjustified assumptions, placeholders, bypassed paths, incompatible contracts, broken end-to-end scenarios, duplicated responsibilities, and documentation drift. Classify findings by severity, business impact, and evidence. Use existing checks and targeted probes; the audit is not another full test run. Independent review is useful when risk or accumulated complexity warrants it, not mandatory for every task.
+
+Fix critical in-scope findings within authorized boundaries; escalate critical out-of-scope issues and record noncritical actionable findings in the existing backlog or state ledger. Do not silently extend the scope or treat speculation as a confirmed defect. Verify affected behavior after fixes and perform the required acceptance gate on the final state. Do not repeat the audit unless findings or new changes invalidate its conclusions.
 
 ## 8. Evidence and Results
 
@@ -185,13 +206,13 @@ Release sequence: green Gate → Conventional Commit → push → confirmed CI c
 Definition of Done: applicable invariants are confirmed, required checks are completed, affected documents are updated, and the result is recorded. A blocked required check means blocked, not accepted; unrelated baseline failures are reported separately.
 
 - [ ] Checks were defined before the change.
-- [ ] There is positive, negative, and regression coverage.
+- [ ] Applicable positive, negative, and regression behavior is covered by sufficient evidence, without redundant tests.
 - [ ] Security risks have been explicitly considered.
 - [ ] A project-local verification profile exists with confirmed commands.
-- [ ] The secret baseline was run and available SAST/SCA checks were added.
+- [ ] Applicable security checks were completed according to the adopted profile; onboarding established the secret baseline and appropriate available security tools.
 - [ ] A safe probe or dry-run exists if the change is risky.
 - [ ] The rollback/stop path is known.
 - [ ] Verification context is limited to the impact surface.
 - [ ] A targeted deep check was run when in doubt.
-- [ ] The result has evidence and a measurable outcome.
+- [ ] The result has concise evidence and, for non-trivial work, a meaningful measurable outcome where available.
 - [ ] The project's established required gates have been verified for integration or release.

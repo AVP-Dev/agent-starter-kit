@@ -1,7 +1,7 @@
 # Current Project State (Session Ledger)
 
-> This file saves context and tokens by capturing the current state at the end of each working session: "What is done, what is in progress, what is broken, and what comes next."
-> In a new project, the agent fills in this template after onboarding; in an existing project, it updates the file without deleting project records.
+> This file preserves durable project context: what is done, what is in progress, what is broken, and what comes next.
+> In a new project, the agent fills in this template after onboarding; in an existing project, update at meaningful state changes, handoff, or pause, not after every command. Keep current facts concise, retain historical evidence through references or the adopted tracker, and avoid copying architecture or ADR content. Record the last known verified revision or working-tree status and distinguish verified, accepted, blocked, and planned work.
 
 ---
 
@@ -18,7 +18,7 @@ Date: [YYYY-MM-DD] (Status: Initialization / Active development)
 
 ## Active Runs
 
-> For long-running tasks and multi-agent work. Update after each checkpoint or quality gate. Do not record secrets or raw transcripts.
+> For long-running tasks and multi-agent work. Update at meaningful checkpoints or changes in gate status. Do not record secrets or raw transcripts.
 
 | Run ID | Task / Topology | Owner | Scope | Status | Evidence | Last good commit | Next step |
 |---|---|---|---|---|---|---|---|
@@ -27,6 +27,10 @@ Date: [YYYY-MM-DD] (Status: Initialization / Active development)
 **What is broken / Known technical debt:**
 - None (or a specific list of known issues and tradeoffs requiring resolution).
 - For each entry, record the reason, scope, risk, owner, and date or measurable condition for reconsideration. See the [lifecycle policy](lifecycle.md).
+
+**Backlog / audit findings:**
+- [Actionable finding, severity/business impact, evidence, owner or next decision, and status; use the existing tracker if adopted.]
+- Escalate critical out-of-scope findings; do not silently implement unrelated improvements.
 
 **Next steps:**
 1. [Next priority task on the plan]

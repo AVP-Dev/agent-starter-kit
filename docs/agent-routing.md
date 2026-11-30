@@ -41,7 +41,7 @@ When delegating, the primary agent defines the contract, change scope, and verif
 
 ### `single`
 
-Choose this for a cohesive task with shared context when handing off work would add more coordination than value. Independent review can be added separately.
+Choose this for a cohesive task with shared context when handing off work would add more coordination than value. Independent review can be added when risk or accumulated changes justify it; do not delegate or repeat verification by default.
 
 ### `fixed-pipeline`
 
@@ -128,7 +128,7 @@ Exclude raw logs, secrets, and irrelevant conversation history from the package.
 
 ## 9. Fallback
 
-The default agent work budget is a maximum of 3 implementation/fix cycles per task and a maximum of 2 reruns after a failure with the same cause. The project or human may define other finite time, token, cost, and attempt limits in advance. Do not reset counters during handoff or topology changes.
+The default agent work budget is a maximum of 3 implementation/fix cycles per task and a maximum of 2 reruns after a failure with the same cause. These are ceilings, not required iterations or retry allowances without evidence. Stop when the result is sufficiently verified. The project or human may define other finite time, token, cost, and attempt limits in advance. Do not reset counters during handoff or topology changes.
 
 If work stalls, shows no measurable progress, or reaches a limit, stop the affected work, save a checkpoint with evidence, and propose a specific next step. Extending the budget requires confirmation; a retry without new facts or a changed approach is not justified.
 
@@ -157,12 +157,12 @@ For each scenario, compare only relevant strategies. Record the accepted result,
 
 ## 12. Long Sessions and Recovery
 
-- At the start of a new or resumed session, read `AGENTS.md`, `docs/state.md`, the active DESIGN manifest, the latest checkpoint, and `git status` rather than relying on the entire chat history.
+- At the start of a new or resumed session, read `AGENTS.md`, the current state and `git status`; consult the relevant active DESIGN, decisions, and latest checkpoint when needed. After a long gap, reconcile the recorded revision, active requirements, architecture and actual code on the affected surface before proposing next work. Treat stale records as hypotheses; do not restart onboarding or audit the entire repository by default.
 - Save a short checkpoint after a significant stage, before transferring work, or before a long pause. Status, decisions, verification, and the next step are sufficient. Include the Run ID if the project uses one.
-- Keep only the task ledger and artifact references in the primary context; leave long logs, raw transcripts, and intermediate reasoning in scratch or separate artifacts.
+- Keep only the relevant task ledger and artifact references in the primary context; leave long logs, raw transcripts, and intermediate reasoning in scratch or separate artifacts. Search for symbols and read relevant ranges first; reread unchanged material only when needed to resolve uncertainty or validate a changed assumption. Preserve enough surrounding context to understand contracts.
 - Do not launch background workstreams without an owner, scope, completion criterion, and integration point.
 - Do not allow multiple worker agents to edit the same files concurrently; only one integrator or the primary agent may write canonical documents.
-- When recovering, first check unfinished workstreams, then resume from the last checkpoint without repeating already verified work.
+- When recovering, first check unfinished workstreams and evidence validity, then resume from the last checkpoint without repeating already verified work. At meaningful milestones, recommend the cumulative functional audit described in [verification.md](verification.md); keep audit findings separate from implementation status.
 - If the context has become noisy or the task ledger contradicts the facts, stop execution, rebuild the checkpoint, and request a decision if necessary.
 
 ## 13. Checkpoint and Commit

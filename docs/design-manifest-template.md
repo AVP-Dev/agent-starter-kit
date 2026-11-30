@@ -1,6 +1,6 @@
 # DESIGN Manifest for Development and Evolution (Zero Vibe Coding)
 
-> **Project standard:** For a significant change to a contract, data model, or integration, document the design before implementation. For a local change, the goal, invariant, and verification are sufficient.
+> **Project standard:** For a significant change to a contract, data model, integration, or architectural dependency or execution order, document the design before implementation regardless of diff size. For a local change, the goal, invariant, and verification are sufficient.
 > The manifest is based on [AI Loves Straight Roads: Why Local Optimization Breaks Complex Systems](https://avpdev.com/en/blog/ai-loves-straight-roads/) and [The Architect of the Future: From Line Reviews to Design Reviews](https://avpdev.com/en/blog/architect-of-the-future/): locally correct code must not break system invariants or architectural boundaries.
 > Complete the applicable sections during initial development and subsequent changes. Invariants are confirmed through verification. Stages and migrations are described in the [lifecycle policy](lifecycle.md).
 
@@ -85,7 +85,7 @@ export interface ResponsePayload {
 - [ ] **Component evolution:** When patterns are duplicated or boundaries violated, evaluate refactoring instead of adding another local patch.
 
 ## 6. Acceptance Invariants & Automated Verification Gate
-Select only applicable scenarios below. Mark non-applicable items `n/a` with a reason; do not waive required project checks or critical invariants.
+Select only applicable scenarios below. Omit irrelevant template fields unless an explicit non-applicability decision matters to risk or acceptance; do not waive required project checks or critical invariants. Reuse existing valid evidence rather than adding duplicate tests.
 - [ ] Happy path test for affected behavior (if applicable).
 - [ ] Negative test: external service failure or connection loss (if affected).
 - [ ] Negative test: invalid input data and the agreed error contract (if input validation is affected).
@@ -93,7 +93,7 @@ Select only applicable scenarios below. Mark non-applicable items `n/a` with a r
 - [ ] Where AI is involved, the deterministic path is defined; an LLM does not replace working logic without an explicit reason.
 - [ ] Existing checks are not weakened to pass the Automated Verification Gate.
 - [ ] Interface test (if there is a UI): applicable states, project viewports, and keyboard navigation.
-- [ ] Automated verification: all applicable required checks have passed; every critical invariant is linked to evidence.
+- [ ] Automated verification: relevant checks are evidenced; at the agreed full acceptance boundary, the required unfiltered gate has passed. Every critical invariant is linked to evidence.
 - [ ] Documentation: affected contracts and state are updated, along with ADRs for architectural decisions.
 - [ ] Git commit: follow the adopted project process.
 ````
