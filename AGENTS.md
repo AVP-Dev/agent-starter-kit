@@ -11,7 +11,7 @@ This file contains the project's working agreements. Complete the fields using t
 - Development and verification commands — [actual commands, working directories, and environment dependencies].
 - Operational stage and review triggers — [actual risks and consumers].
 
-For an existing project, rely on the code, accepted contracts, and working checks. For a new project, choose the minimum stack suited to the product and operating conditions. Clarify only decisions that cannot be inferred from the repository and materially affect the work. When using libraries, verify APIs against documentation for the installed version using Context7 or official sources. Do not upgrade dependencies merely to match documentation examples.
+For an existing project, rely on the code, accepted contracts, and working checks. For a new project, choose the minimum stack suited to the product and operating conditions. Clarify only decisions that cannot be inferred from the repository and materially affect the work. Verify unfamiliar or version-sensitive library APIs against the installed version using local sources, Context7, or official documentation when necessary. Once a safe, sufficient approach is established, proceed with implementation; reopen research only for a concrete blocker or material risk. Do not upgrade dependencies merely to match documentation examples.
 
 ## Mandatory boundaries
 
@@ -37,6 +37,12 @@ The human approvals in this section form the Confirmation Gate. Technical verifi
 - File size, diff size, and report length are guidelines. For a manually authored file, 300–500 lines are usually convenient. At 500–800 lines or more, assess cohesion and possible boundaries if size becomes a practical obstacle. A large cohesive file is acceptable. Meet hard platform limits by changing format, for example with a brief comment linking to a full report. Retry when new evidence or a new approach becomes available. See [project structure](docs/project-structure.md).
 - Apply the [architecture guidance](docs/architecture.md) and [design tokens](docs/theme-tokens.md) according to the project type. Use the existing design system and verify accessibility of the affected interface.
 - Check the local Git baseline. Check the remote branch when integration depends on it being current. If the network is unavailable or the branch is behind, report it and continue independent work. Synchronize branches deliberately, accounting for local changes.
+
+## Execution and completion
+
+- Implement the full agreed scope within authorized boundaries. A prototype, verified component, or checkpoint does not complete the task while agreed work remains. Continue the next authorized step without redundant confirmation; preserve the Confirmation Gate and explicit hard limits.
+- Avoid speculative refactoring, unrelated audits, and further comparison of viable alternatives without a concrete reason. When progress stalls, change the failed approach and continue independent authorized work where possible.
+- Stop when all agreed deliverables and applicable acceptance criteria for the requested boundary are satisfied. If a genuine blocker prevents completion, identify the remaining scope and evidence without claiming completion or acceptance.
 
 ## Result verification
 

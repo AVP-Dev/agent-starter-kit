@@ -86,7 +86,7 @@ The agent runs deterministic and local checks first, then expands the context se
 3. Run relevant integration/regression tests next.
 4. Proceed to broader scanning only when impact is confirmed.
 
-Limit reading to the verification scope. Retry when there is new information, a temporary failure, or a different approach. If the working budget is exhausted, change the format or deliver the confirmed result while identifying the remaining gap. A hard agreed limit or environment constraint stops the affected operation.
+Limit reading to the verification scope. Retry when there is new information, a temporary failure, or a different approach. If a blocker reaches a fallback trigger, change the failed approach or isolate blocked work and continue independent authorized work; report remaining gaps if completion is impossible. A hard agreed limit or environment constraint stops the affected operation.
 
 Report, comment, and diff length are guidelines. Preserve material findings and evidence. If the platform limits comment length, include the conclusion and a link to the full report, or split the response into parts if the format permits.
 
@@ -120,7 +120,7 @@ Actions: targeted probe, side research, independent reviewer, increased reasonin
 
 ### Cumulative functional audit
 
-Recommend a focused audit after a series of related iterations, a completed substantial feature or milestone, accumulated cross-module changes, or a meaningful architecture change; also perform it on explicit request or when evidence indicates drift. Select the boundary by risk and accumulated change, not a fixed number of edits. Do not audit the entire repository after each patch.
+Recommend a focused audit after a series of related iterations, a completed substantial feature or milestone, accumulated cross-module changes, or a meaningful architecture change; also perform it on explicit request or when evidence indicates drift. Select the boundary by risk and accumulated change, not a fixed number of edits. Do not audit the entire repository after each patch. An audit recommendation does not suspend implementation or require renewed approval; schedule discretionary audits at an appropriate boundary without deferring mandatory risk-based checks.
 
 Compare the agreed requirements and accepted decisions with the implemented behavior and actual integration paths. Look for omitted requirements, unjustified assumptions, placeholders, bypassed paths, incompatible contracts, broken end-to-end scenarios, duplicated responsibilities, and documentation drift. Classify findings by severity, business impact, and evidence. Use existing checks and targeted probes; the audit is not another full test run. Independent review is useful when risk or accumulated complexity warrants it, not mandatory for every task.
 
@@ -203,7 +203,7 @@ Release sequence: green Gate → Conventional Commit → push → confirmed CI c
 
 ## 13. Final Checklist
 
-Definition of Done: applicable invariants are confirmed, required checks for the current boundary are completed, affected documents are updated, and the result is recorded. A blocked required check means blocked, not accepted; unrelated baseline failures are reported separately. Use the applicable items below; profile setup is an onboarding responsibility, not a recurring task. Do not generate a separate checklist report unless needed.
+Definition of Done: the entire agreed scope for the requested deliverable is implemented, applicable invariants are confirmed, required checks for the current boundary are completed, affected documents are updated, and the result is recorded. A blocked required check means blocked, not accepted; unrelated baseline failures are reported separately. Use the applicable items below; profile setup is an onboarding responsibility, not a recurring task. Do not generate a separate checklist report unless needed.
 
 - [ ] Checks were defined before the change.
 - [ ] Applicable positive, negative, and regression behavior is covered by sufficient evidence, without redundant tests.
