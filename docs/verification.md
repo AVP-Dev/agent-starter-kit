@@ -96,7 +96,7 @@ Report, comment, and diff length are guidelines. Preserve material findings and 
 - Establish a baseline when needed to distinguish pre-existing failures; reuse a trustworthy baseline for the same relevant inputs and environment. Do not run a full baseline and full final gate by default.
 - Inspect the active profile before choosing commands. Avoid duplicate commands and overlapping suites that provide no distinct evidence. If a scheduled gate will run a check immediately on the same state, do not run it manually first without a diagnostic reason.
 - Reuse successful evidence while relevant code, transitive dependencies, configuration, fixtures, and environment remain equivalent and the check is deterministic enough for reuse. Rerun affected checks after changes, uncertain evidence, or relevant failures. Required clean-environment or fresh acceptance checks remain mandatory; evidence reuse never relabels a partial run as a full gate.
-- Run the full gate at the agreed acceptance boundary (integration, meaningful milestone, or release), and whenever project policy requires it. A locally verified slice is not full acceptance. If the project requires full acceptance per task, honor that requirement or obtain approval to change it.
+- Use the existing project acceptance policy. If no boundary is defined, run the full gate before integrating into the accepted branch or delivering a milestone or release as accepted, whichever comes first. Run it earlier when risk or policy requires it. A locally verified slice is not full acceptance; report the pending gate and its trigger. Do not silently defer required checks or change a per-task acceptance policy.
 - Prefer concise summaries and bounded failure excerpts; retain full evidence in artifacts when needed. Do not read successful raw logs or repeat checks just to reproduce output.
 
 ### Test value, not volume
@@ -187,7 +187,7 @@ The profile must not contain tokens, passwords, or private keys. If a command ma
 ## 11. Verification Profile Onboarding
 
 1. Read manifests, lockfiles, CI, and existing scripts.
-2. Choose commands already confirmed by the project; do not silently install tools.
+2. Choose commands already confirmed by the project; do not silently install tools. Inspect what each command actually covers, including nested scripts. Avoid adding the same command or an equivalent suite twice unless distinct conditions or evidence justify it.
 3. Create `scripts/verification-profile.tsv` and fill in the examples for the actual stack.
 4. Add the baseline secret scan and available security checks with explicit `required` settings and failure semantics.
 5. Run `./scripts/verify-project.sh --dry-run`, then the full gate.
@@ -203,15 +203,15 @@ Release sequence: green Gate → Conventional Commit → push → confirmed CI c
 
 ## 13. Final Checklist
 
-Definition of Done: applicable invariants are confirmed, required checks are completed, affected documents are updated, and the result is recorded. A blocked required check means blocked, not accepted; unrelated baseline failures are reported separately.
+Definition of Done: applicable invariants are confirmed, required checks for the current boundary are completed, affected documents are updated, and the result is recorded. A blocked required check means blocked, not accepted; unrelated baseline failures are reported separately. Use the applicable items below; profile setup is an onboarding responsibility, not a recurring task. Do not generate a separate checklist report unless needed.
 
 - [ ] Checks were defined before the change.
 - [ ] Applicable positive, negative, and regression behavior is covered by sufficient evidence, without redundant tests.
 - [ ] Security risks have been explicitly considered.
-- [ ] A project-local verification profile exists with confirmed commands.
+- [ ] For onboarding or changes to verification infrastructure, the project-local profile has confirmed, nonredundant commands.
 - [ ] Applicable security checks were completed according to the adopted profile; onboarding established the secret baseline and appropriate available security tools.
 - [ ] A safe probe or dry-run exists if the change is risky.
-- [ ] The rollback/stop path is known.
+- [ ] The rollback/stop path is known when the impact warrants one.
 - [ ] Verification context is limited to the impact surface.
 - [ ] A targeted deep check was run when in doubt.
 - [ ] The result has concise evidence and, for non-trivial work, a meaningful measurable outcome where available.

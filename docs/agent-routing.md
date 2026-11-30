@@ -157,7 +157,7 @@ For each scenario, compare only relevant strategies. Record the accepted result,
 
 ## 12. Long Sessions and Recovery
 
-- At the start of a new or resumed session, read `AGENTS.md`, the current state and `git status`; consult the relevant active DESIGN, decisions, and latest checkpoint when needed. After a long gap, reconcile the recorded revision, active requirements, architecture and actual code on the affected surface before proposing next work. Treat stale records as hypotheses; do not restart onboarding or audit the entire repository by default.
+- At the start of a new or resumed session, read `AGENTS.md`, the current state and `git status`; consult the relevant active DESIGN, decisions, and latest checkpoint when needed. After a long gap, reconcile the recorded revision, active requirements, architecture and actual code on the affected surface before proposing next work. When asked to recover the whole project, reconstruct its purpose, implemented capabilities, unfinished work, decisions and next priorities from the canonical documents, history and representative implementation paths; expand inspection where discrepancies or risks justify it. Treat stale records as hypotheses; do not restart onboarding or audit the entire repository by default.
 - Save a short checkpoint after a significant stage, before transferring work, or before a long pause. Status, decisions, verification, and the next step are sufficient. Include the Run ID if the project uses one.
 - Keep only the relevant task ledger and artifact references in the primary context; leave long logs, raw transcripts, and intermediate reasoning in scratch or separate artifacts. Search for symbols and read relevant ranges first; reread unchanged material only when needed to resolve uncertainty or validate a changed assumption. Preserve enough surrounding context to understand contracts.
 - Do not launch background workstreams without an owner, scope, completion criterion, and integration point.
@@ -172,7 +172,7 @@ Checkpoints and Git commits are intentionally separate:
 1. A checkpoint records status, evidence, Run ID, and the next step in the task ledger.
 2. When creating a commit, follow the adopted project process, verify the result, and include one task or vertical slice.
 3. Check the working tree and index. Stage only an explicit list of files within your task.
-4. Fix new failures of required checks before committing. Report baseline failures and environment limitations based on comparison with the baseline.
+4. Fix known new failures of required checks before committing. Run applicable pre-commit checks under the adopted policy. A review-branch commit awaiting CI is not accepted; where local execution is unavailable, report the limitation and pending evidence rather than claiming success. Release and integration requirements remain unchanged. Report baseline failures and environment limitations based on comparison with the baseline.
 5. Push and pull request are separate actions after review of the accepted commit.
 
 Detailed commands and safe Git constraints are in `AGENTS.md`.
