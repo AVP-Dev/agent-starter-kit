@@ -6,7 +6,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
-## [Unreleased]
+## [2026.5.1] - 2026-11-30
 
 ### Changed
 
@@ -14,6 +14,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Clarify impact-based design and documentation, targeted verification versus full acceptance, evidence reuse, and nonredundant behavior-focused tests.
 - Define cumulative functional audit triggers, risk-based findings triage, and durable project recovery without repetitive repository scans.
+
+## [Unreleased]
 
 ## [2026.5.0] - 2026-11-29
 
