@@ -78,6 +78,7 @@ jobs:
         run: |
           brew tap-new --no-git avp-dev/agentik-ci
           tap_path="$(brew --repository avp-dev/agentik-ci)"
-          cp Formula/agentik.rb "$tap_path/Formula/agentik.rb"
+          git branch agentik-ci "$GITHUB_SHA"
+          sed "s|head \"https://github.com/AVP-Dev/agent-starter-kit.git\", branch: \"dev\"|head \"file://$GITHUB_WORKSPACE\", branch: \"agentik-ci\"|" Formula/agentik.rb > "$tap_path/Formula/agentik.rb"
           brew install --HEAD avp-dev/agentik-ci/agentik
           brew test avp-dev/agentik-ci/agentik
