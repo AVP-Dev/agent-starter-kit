@@ -32,6 +32,10 @@ fi
 [ -f "$HOME/.config/opencode/skills/agentik-onboarding/SKILL.md" ]
 [ "$(grep -c '^<!-- agentik:begin -->$' "$HOME/.codex/AGENTS.md")" -eq 1 ]
 grep -Fx 'Existing user instructions.' "$HOME/.codex/AGENTS.md"
+printf '%s\n' 'Previous managed skill version.' > "$HOME/.agents/skills/agentik-onboarding/SKILL.md"
+cksum < "$HOME/.agents/skills/agentik-onboarding/SKILL.md" > "$HOME/.agents/skills/agentik-onboarding/.agentik-installed"
+run refresh
+cmp "$HOME/.agents/skills/agentik-onboarding/SKILL.md" "$root/distribution/global/skills/agentik-onboarding/SKILL.md"
 run uninstall codex
 [ ! -e "$HOME/.agents/skills/agentik-onboarding/SKILL.md" ]
 grep -Fx 'Existing user instructions.' "$HOME/.codex/AGENTS.md"
