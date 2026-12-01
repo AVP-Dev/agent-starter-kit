@@ -8,6 +8,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Development preview of global CLI installation, native agent integrations, project discovery, onboarding state and version reconciliation, and Homebrew HEAD packaging.
+
 ### Changed
 
 - Clarify full-scope completion, research stop conditions, and blocker-specific fallback limits; keep intermediate checkpoints and discretionary audit recommendations from interrupting authorized work.
