@@ -74,7 +74,7 @@ You **do not need to write project descriptions manually**. The agent inspects y
 
 ### Global installation (development preview)
 
-The global CLI connects to Codex, Claude Code, Antigravity and OpenCode through their native user instructions. Install the development package with Homebrew from a checkout:
+The global CLI connects to Codex, Claude Code, Antigravity and OpenCode through their native user instructions and an installed onboarding skill. Install the development package with Homebrew from a checkout:
 
 ```bash
 brew install --HEAD ./Formula/agentik.rb
