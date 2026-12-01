@@ -9,7 +9,11 @@ class Agentik < Formula
   def install
     libexec.install "AGENTS.md", ".gitignore", "docs", "scripts", "distribution"
     (libexec/"distribution/global/agentik.sh").chmod(0755)
-    (bin/"agentik").write_exec_script libexec/"distribution/global/agentik.sh"
+    (bin/"agentik").write <<~SH
+      #!/bin/sh
+      exec "#{Formula["bash"].opt_bin}/bash" "#{libexec}/distribution/global/agentik.sh" "$@"
+    SH
+    (bin/"agentik").chmod(0755)
   end
 
   def caveats
@@ -17,7 +21,7 @@ class Agentik < Formula
   end
 
   test do
-    assert_match "State: unconfigured", shell_output("#{bin}/agentik status #{testpath}")
+    assert_match "State: unconfigured", shell_output("#{bin}/agentik status")
     assert_match "Usage: agentik", shell_output("#{bin}/agentik help")
   end
 end
