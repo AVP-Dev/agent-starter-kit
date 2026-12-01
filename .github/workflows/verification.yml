@@ -2,7 +2,7 @@ name: Public Template Verification
 
 on:
   push:
-    branches: [main]
+    branches: [main, dev]
   pull_request:
     branches: [main]
   workflow_dispatch:
