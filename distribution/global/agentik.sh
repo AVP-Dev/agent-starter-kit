@@ -76,6 +76,41 @@ edit_rule() {
   printf '%s: %s\n' "$mode" "$file"
 }
 
+skill_path() {
+  case "$1" in
+    codex) printf '%s\n' "$HOME/.agents/skills/agentik-onboarding/SKILL.md" ;;
+    claude) printf '%s\n' "${CLAUDE_CONFIG_DIR:-$HOME/.claude}/skills/agentik-onboarding/SKILL.md" ;;
+    antigravity) printf '%s\n' "$HOME/.gemini/config/skills/agentik-onboarding/SKILL.md" ;;
+    opencode) printf '%s\n' "${XDG_CONFIG_HOME:-$HOME/.config}/opencode/skills/agentik-onboarding/SKILL.md" ;;
+  esac
+}
+
+edit_skill() {
+  local mode="$1" file="$2" source="$kit_dir/distribution/global/skills/agentik-onboarding/SKILL.md"
+  if [ -L "$file" ] || [ -L "$(dirname "$file")" ]; then
+    printf 'Existing symlink preserved: %s\n' "$file"
+    return 0
+  fi
+  if [ -e "$file" ]; then
+    if [ ! -f "$file" ] || ! cmp -s "$file" "$source"; then
+      printf 'Existing custom skill preserved: %s\n' "$file"
+      return 0
+    fi
+    if [ "$mode" = uninstall ]; then
+      rm -f "$file"
+      rmdir "$(dirname "$file")" 2>/dev/null || true
+    fi
+  elif [ "$mode" = setup ]; then
+    mkdir -p "$(dirname "$file")"
+    (set -o noclobber; cp -n "$source" "$file")
+  fi
+}
+
+connect_client() {
+  edit_rule "$1" "$(rule_path "$2")"
+  edit_skill "$1" "$(skill_path "$2")"
+}
+
 integrations() {
   local mode="$1" client answer
   shift
@@ -94,11 +129,11 @@ integrations() {
         IFS= read -r answer
         case "$answer" in y|Y|yes|YES) ;; *) continue ;; esac
       fi
-      edit_rule "$mode" "$(rule_path "$client")"
+      connect_client "$mode" "$client"
     done
   else
     for client in "$@"; do rule_path "$client" >/dev/null; done
-    for client in "$@"; do edit_rule "$mode" "$(rule_path "$client")"; done
+    for client in "$@"; do connect_client "$mode" "$client"; done
   fi
 }
 
