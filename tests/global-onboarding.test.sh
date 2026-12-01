@@ -20,6 +20,12 @@ AGENTIK_BIN_DIR="$work/bin" bash "$root/distribution/global/install.sh" </dev/nu
 "$work/bin/agentik" version | grep -Fx "$(run version)"
 run setup codex claude antigravity opencode
 run setup codex
+if command -v jq >/dev/null; then
+  jq -e '.hooks.SessionStart | length == 1' "$HOME/.codex/hooks.json"
+  jq -e '.hooks.SessionStart | length == 1' "$HOME/.claude/settings.json"
+  jq -e '.["agentik-onboarding"].SessionStart | length == 1' "$HOME/.gemini/config/hooks.json"
+  jq -n --arg cwd "$work/project" '{cwd:$cwd}' | run session-context codex | jq -e '.hookSpecificOutput.additionalContext | contains("unconfigured")'
+fi
 [ -f "$HOME/.agents/skills/agentik-onboarding/SKILL.md" ]
 [ -f "$HOME/.claude/skills/agentik-onboarding/SKILL.md" ]
 [ -f "$HOME/.gemini/config/skills/agentik-onboarding/SKILL.md" ]
@@ -49,6 +55,8 @@ run prepare "$work/project"
 grep -Fx 'Project-owned rule.' "$work/project/AGENTS.md"
 if run complete "$work/project"; then exit 1; fi
 printf 'local-check\tpositive\t1\ttrue\n' > "$work/project/scripts/verification-profile.tsv"
+if run complete "$work/project"; then exit 1; fi
+printf '# Demo Project\nA small test project.\n\n## Project context\n- Stack: Bash\n- Structure: scripts\n- Verification: local-check\n- Stage: development\n\nProject-owned rule.\n' > "$work/project/AGENTS.md"
 run complete "$work/project"
 expect "$work/project" configured
 printf '%s\n' 2026.1.0 > "$work/project/.agentik/version"
