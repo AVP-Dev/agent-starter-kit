@@ -20,9 +20,14 @@ AGENTIK_BIN_DIR="$work/bin" bash "$root/distribution/global/install.sh" </dev/nu
 "$work/bin/agentik" version | grep -Fx "$(run version)"
 run setup codex claude antigravity opencode
 run setup codex
+[ -f "$HOME/.agents/skills/agentik-onboarding/SKILL.md" ]
+[ -f "$HOME/.claude/skills/agentik-onboarding/SKILL.md" ]
+[ -f "$HOME/.gemini/config/skills/agentik-onboarding/SKILL.md" ]
+[ -f "$HOME/.config/opencode/skills/agentik-onboarding/SKILL.md" ]
 [ "$(grep -c '^<!-- agentik:begin -->$' "$HOME/.codex/AGENTS.md")" -eq 1 ]
 grep -Fx 'Existing user instructions.' "$HOME/.codex/AGENTS.md"
 run uninstall codex
+[ ! -e "$HOME/.agents/skills/agentik-onboarding/SKILL.md" ]
 grep -Fx 'Existing user instructions.' "$HOME/.codex/AGENTS.md"
 if grep -q '^<!-- agentik:begin -->$' "$HOME/.codex/AGENTS.md"; then exit 1; fi
 
