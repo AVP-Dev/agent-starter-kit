@@ -13,7 +13,8 @@ for path in .gitignore .github/workflows/verification.yml AGENTS.md README.md CH
   docs/glossary.md docs/lifecycle.md docs/onboarding-protocol.md docs/project-structure.md \
   docs/state.md docs/theme-tokens.md docs/verification.md docs/verification-profile.example.tsv \
   scripts/init-project.sh scripts/verify-project.sh scripts/security-scan.sh scripts/verification-profile.tsv \
-  tests/template-hygiene.test.sh tests/verification-tools.test.sh; do
+  tests/template-hygiene.test.sh tests/verification-tools.test.sh tests/global-onboarding.test.sh \
+  distribution/global/agentik.sh distribution/global/BOOTSTRAP.md distribution/global/ONBOARDING.md distribution/global/VERSION Formula/agentik.rb; do
   [ -e "$ROOT/$path" ] || fail "missing required file: $path"
 done
 
@@ -30,7 +31,7 @@ while IFS= read -r -d '' path; do
   fi
 done < <(
   printf '%s\0' "$ROOT/AGENTS.md" "$ROOT/README.md" "$ROOT/CHANGELOG.md"
-  find "$ROOT/docs" "$ROOT/scripts" "$ROOT/tests" -type f \( -name '*.md' -o -name '*.tsv' -o -name '*.sh' \) -print0
+  find "$ROOT/docs" "$ROOT/scripts" "$ROOT/tests" "$ROOT/distribution" "$ROOT/Formula" -type f \( -name '*.md' -o -name '*.tsv' -o -name '*.sh' -o -name '*.rb' \) -print0
 )
 
 for zone in 1 2 3; do
