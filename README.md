@@ -81,7 +81,7 @@ brew install --HEAD ./Formula/agentik.rb
 agentik setup
 ```
 
-Alternatively, run `bash distribution/global/install.sh` from a persistent kit checkout and ensure `~/.local/bin` is on your PATH (Git Bash on Windows). Run `agentik setup` if setup was skipped. The Homebrew formula is a development HEAD package; a stable tap release requires a verified tag and checksum. The first development request in a workspace prompts the agent to check its onboarding state. Use `agentik status` to inspect it explicitly. The active agent performs the project analysis with its existing model and follows the original onboarding protocol. No additional API key is needed. See [global onboarding](distribution/global/ONBOARDING.md) for the workflow and constraints.
+Alternatively, run `bash distribution/global/install.sh` from a persistent kit checkout and ensure `~/.local/bin` is on your PATH (Git Bash on Windows). Run `agentik setup` if setup was skipped. The Homebrew formula is a development HEAD package; a stable tap release requires a verified tag and checksum. After upgrading the installed kit, run `agentik refresh` to update connected global integrations while preserving user-modified skills. Codex, Claude Code and Antigravity receive a read-only SessionStart check when jq is available; Codex requires normal hook trust review via /hooks. OpenCode and clients without enabled hooks use native global instructions at the first development request. Use `agentik status` to inspect it explicitly. The active agent performs the project analysis with its existing model and follows the original onboarding protocol. No additional API key is needed. See [global onboarding](distribution/global/ONBOARDING.md) for the workflow and constraints.
 
 ### Quick start
 
