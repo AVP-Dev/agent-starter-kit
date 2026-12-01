@@ -1,6 +1,6 @@
 # Global installation and project onboarding
 
-Status: implementation in progress on the development branch.
+Status: development preview. The CLI and automated regression suite are implemented; live client and Homebrew installation validation remain release gates.
 
 The global distribution is an optional entry point to the existing engineering standard. The existing installer and [onboarding protocol](../../docs/onboarding-protocol.md) remain canonical. A separate model or API credential is not required: the active coding agent performs semantic analysis.
 
@@ -26,12 +26,14 @@ The global distribution is an optional entry point to the existing engineering s
 
 ## Implementation milestones
 
-- [ ] Global CLI: discover projects, report status, initialize via the existing installer, and persist project decisions.
-- [ ] Native integrations: Codex, Claude Code, Antigravity, and OpenCode; document version-specific loading behavior and validate each supported client.
-- [ ] Semantic onboarding using the active agent, including optional requirements input and brownfield adoption.
-- [ ] Version comparison and explicit non-destructive reconciliation.
-- [ ] Distribution: Homebrew tap and documented alternative installation paths.
-- [ ] Regression coverage, full verification gate, and release documentation.
+- [x] Global CLI: discover projects, report status, initialize via the existing installer, and persist project decisions.
+- [x] Native integration adapters: Codex, Claude Code, Antigravity, and OpenCode; document version-specific loading behavior and validate each supported client before release.
+- [x] Semantic onboarding instructions using the active agent, including optional requirements input and brownfield adoption.
+- [x] Installed/project version comparison and explicit non-destructive reconciliation.
+- [x] Distribution preparation: Homebrew HEAD formula and source installation fallback.
+- [ ] Publish stable Homebrew tap formula after a verified release.
+- [x] Regression coverage and integration with the full verification gate.
+- [ ] Live client smoke tests and Homebrew installation validation.
 
 ## Acceptance
 
