@@ -33,6 +33,10 @@ run preview "$work/project"
 [ ! -e "$work/project/AGENTS.md" ]
 run prepare "$work/project"
 expect "$work/project/sub" pending
+run decline "$work/project"
+expect "$work/project/sub" declined
+run prepare "$work/project"
+expect "$work/project/sub" pending
 printf '%s\n' 'Project-owned rule.' >> "$work/project/AGENTS.md"
 run prepare "$work/project"
 grep -Fx 'Project-owned rule.' "$work/project/AGENTS.md"
