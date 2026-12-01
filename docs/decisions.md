@@ -7,6 +7,18 @@
 
 ---
 
+### [2026-12-01] ADR-010. Optional Global Distribution and Agent-Assisted Onboarding
+
+**Status:** Accepted; development preview.
+
+**Context:** Manual template installation and onboarding prompts create friction, particularly when adopting a project after development has started.
+
+**Decision:** Add an optional user-scoped CLI and native client instruction adapters. Detect project state and offer onboarding during the first relevant development request. Reuse the active agent for discovery and synthesis and the existing installer for non-destructive template preparation. Store project-specific instructions and version state with the project; store declines and deferred updates in user configuration. Use the existing verification gate before recording completion.
+
+**Invariants:** Explicit user consent precedes changes; project-owned instructions and files remain authoritative. Global setup does not require administrative privileges, and does not add a separate model runtime or API access. Existing local installation remains supported.
+
+**Consequences:** Easier adoption across multiple projects. Native adapters require client-specific smoke tests before release; Homebrew packaging is optional and independent of the existing installer.
+
 ### [2026-11-30] ADR-009. Sustainable Verification and Durable Project Context
 
 **Status:** Accepted. Clarifies ADR-007 and ADR-008 without weakening their safety or full acceptance semantics.
