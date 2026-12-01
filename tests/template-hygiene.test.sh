@@ -14,7 +14,7 @@ for path in .gitignore .github/workflows/verification.yml AGENTS.md README.md CH
   docs/state.md docs/theme-tokens.md docs/verification.md docs/verification-profile.example.tsv \
   scripts/init-project.sh scripts/verify-project.sh scripts/security-scan.sh scripts/verification-profile.tsv \
   tests/template-hygiene.test.sh tests/verification-tools.test.sh tests/global-onboarding.test.sh \
-  distribution/global/agentik.sh distribution/global/install.sh distribution/global/BOOTSTRAP.md distribution/global/ONBOARDING.md distribution/global/VERSION Formula/agentik.rb; do
+  distribution/global/agentik.sh distribution/global/install.sh distribution/global/BOOTSTRAP.md distribution/global/ONBOARDING.md distribution/global/VERSION distribution/global/skills/agentik-onboarding/SKILL.md Formula/agentik.rb; do
   [ -e "$ROOT/$path" ] || fail "missing required file: $path"
 done
 
