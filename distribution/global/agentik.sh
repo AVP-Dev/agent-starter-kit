@@ -19,6 +19,7 @@ usage() {
     '  decline             stop offering onboarding for this project' \
     '  defer               dismiss this version of an update' \
     '  update              prepare missing files for reconciliation' \
+    '  template-root       print the installed template directory' \
     '  protocol            print the canonical onboarding protocol' \
     '  version             print the installed kit version'
 }
@@ -184,6 +185,7 @@ command="${1:-help}"
 case "$command" in
   help|-h|--help) usage; exit 0 ;;
   version|--version) printf '%s\n' "$kit_version"; exit 0 ;;
+  template-root) printf '%s\n' "$kit_dir"; exit 0 ;;
   protocol) sed -n '1,$p' "$kit_dir/docs/onboarding-protocol.md"; exit 0 ;;
   setup|uninstall) shift; integrations "$command" "$@"; exit ;;
   status|preview|prepare|complete|decline|defer|update) ;;
@@ -203,7 +205,11 @@ case "$command" in
     if [ -f "$root/.agentik/version" ]; then printf 'Project kit: %s\n' "$(<"$root/.agentik/version")"; fi
     ;;
   preview)
-    bash "$kit_dir/scripts/init-project.sh" --dry-run "$root"
+    if [ -f "$(rule_path claude)" ] && grep -Fxq "$begin" "$(rule_path claude)"; then
+      bash "$kit_dir/scripts/init-project.sh" --dry-run --with-claude "$root"
+    else
+      bash "$kit_dir/scripts/init-project.sh" --dry-run "$root"
+    fi
     ;;
   decline)
     if [ "$state" = configured ] || [ "$state" = version-mismatch ] || [ "$state" = deferred ]; then
