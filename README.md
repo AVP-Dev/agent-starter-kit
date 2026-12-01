@@ -81,7 +81,7 @@ brew install --HEAD ./Formula/agentik.rb
 agentik setup
 ```
 
-Alternatively, run `bash distribution/global/agentik.sh setup` from the kit checkout and make the CLI available on your PATH. The first development request in a workspace prompts the agent to check its onboarding state. Use `agentik status` to inspect it explicitly. The active agent performs the project analysis with its existing model and follows the original onboarding protocol. No additional API key is needed. See [global onboarding](distribution/global/ONBOARDING.md) for the workflow and constraints.
+Alternatively, run `bash distribution/global/install.sh` from a persistent kit checkout and ensure `~/.local/bin` is on your PATH (Git Bash on Windows). Run `agentik setup` if setup was skipped. The Homebrew formula is a development HEAD package; a stable tap release requires a verified tag and checksum. The first development request in a workspace prompts the agent to check its onboarding state. Use `agentik status` to inspect it explicitly. The active agent performs the project analysis with its existing model and follows the original onboarding protocol. No additional API key is needed. See [global onboarding](distribution/global/ONBOARDING.md) for the workflow and constraints.
 
 ### Quick start
 
