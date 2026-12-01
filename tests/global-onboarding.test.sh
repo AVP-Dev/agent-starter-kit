@@ -16,6 +16,8 @@ printf '%s\n' 'Existing user instructions.' > "$HOME/.codex/AGENTS.md"
 run() { bash "$cli" "$@"; }
 expect() { run status "$1" | grep -Fx "State: $2"; }
 
+AGENTIK_BIN_DIR="$work/bin" bash "$root/distribution/global/install.sh" </dev/null
+"$work/bin/agentik" version | grep -Fx "$(run version)"
 run setup codex claude antigravity opencode
 run setup codex
 [ "$(grep -c '^<!-- agentik:begin -->$' "$HOME/.codex/AGENTS.md")" -eq 1 ]
