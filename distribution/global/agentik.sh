@@ -50,6 +50,7 @@ edit_rule() {
   mkdir -p "$(dirname "$file")"
   tmp="$(mktemp "$(dirname "$file")/.agentik-rule.XXXXXX")"
   if [ -f "$file" ]; then
+    cp -p "$file" "$tmp"
     if ! awk -v begin="$begin" -v end="$end" '
       $0 == begin { if (inside) exit 2; inside=1; next }
       $0 == end { if (!inside) exit 2; inside=0; next }
@@ -128,7 +129,8 @@ project_status() {
   elif [ -f "$root/.agentik/project-state" ]; then
     IFS= read -r state < "$root/.agentik/project-state" || :
     case "$state" in
-      pending) printf '%s\n' pending ;;
+      pending)
+        if [ "$(decision "$root" declined)" = yes ]; then printf '%s\n' declined; else printf '%s\n' pending; fi ;;
       configured)
         if [ ! -f "$root/.agentik/version" ]; then printf '%s\n' invalid; return; fi
         version="$(<"$root/.agentik/version")"
@@ -204,9 +206,15 @@ case "$command" in
     bash "$kit_dir/scripts/init-project.sh" --dry-run "$root"
     ;;
   decline)
+    if [ "$state" = configured ] || [ "$state" = version-mismatch ] || [ "$state" = deferred ]; then
+      printf '%s\n' 'Use defer for version reconciliation.' >&2; exit 2
+    fi
     save_decision "$root" declined yes
     ;;
   defer)
+    if [ "$state" != version-mismatch ] && [ "$state" != deferred ]; then
+      printf '%s\n' 'No version reconciliation to defer.' >&2; exit 2
+    fi
     save_decision "$root" deferred "$kit_version"
     ;;
   prepare|update)
@@ -217,7 +225,12 @@ case "$command" in
       printf '%s\n' 'Existing kit detected. Review and adopt its current configuration.'; exit 0
     fi
     ensure_state_dir
-    bash "$kit_dir/scripts/init-project.sh" --with-claude "$root"
+    if [ -f "$(rule_path claude)" ] && grep -Fxq "$begin" "$(rule_path claude)"; then
+      bash "$kit_dir/scripts/init-project.sh" --with-claude "$root"
+    else
+      bash "$kit_dir/scripts/init-project.sh" "$root"
+    fi
+    save_decision "$root" declined no
     printf '%s\n' pending > "$root/.agentik/project-state"
     printf '%s\n' 'Complete the project-specific onboarding protocol with the active agent.'
     ;;
@@ -230,6 +243,7 @@ case "$command" in
     fi
     ensure_state_dir
     printf '%s\n' "$kit_version" > "$root/.agentik/version"
+    save_decision "$root" declined no
     printf '%s\n' configured > "$root/.agentik/project-state"
     printf '%s\n' 'Project onboarding recorded.'
     ;;
