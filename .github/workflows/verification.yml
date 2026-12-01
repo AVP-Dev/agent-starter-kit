@@ -58,3 +58,26 @@ jobs:
         run: |
           checkout_status="$(git status --porcelain)"
           test -z "$checkout_status"
+
+  homebrew:
+    name: Homebrew development package
+    runs-on: macos-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Verify the source on macOS
+        run: ./scripts/verify-project.sh
+
+      - name: Install and test the development formula
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: "1"
+        run: |
+          brew tap-new --no-git avp-dev/agentik-ci
+          tap_path="$(brew --repository avp-dev/agentik-ci)"
+          cp Formula/agentik.rb "$tap_path/Formula/agentik.rb"
+          brew install --HEAD avp-dev/agentik-ci/agentik
+          brew test avp-dev/agentik-ci/agentik
