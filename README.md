@@ -72,6 +72,17 @@ agent-starter-kit/
 
 You **do not need to write project descriptions manually**. The agent inspects your repository and synthesizes the necessary standards following [docs/onboarding-protocol.md](docs/onboarding-protocol.md). The same protocol supports manual completion, automatic brownfield discovery, and greenfield interviewing.
 
+### Global installation (development preview)
+
+The global CLI connects to Codex, Claude Code, Antigravity and OpenCode through their native user instructions. Install the development package with Homebrew from a checkout:
+
+```bash
+brew install --HEAD ./Formula/agentik.rb
+agentik setup
+```
+
+Alternatively, run `bash distribution/global/agentik.sh setup` from the kit checkout and make the CLI available on your PATH. The first development request in a workspace prompts the agent to check its onboarding state. Use `agentik status` to inspect it explicitly. The active agent performs the project analysis with its existing model and follows the original onboarding protocol. No additional API key is needed. See [global onboarding](distribution/global/ONBOARDING.md) for the workflow and constraints.
+
 ### Quick start
 
 Requirements: Bash, Git, and standard command-line utilities (`find`, `grep`, `cp`, etc.). Python 3 is used by the kit's GitHub Actions Markdown-link check, not by the installer or dispatcher.
