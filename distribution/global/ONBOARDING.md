@@ -8,12 +8,14 @@ The global distribution is an optional entry point to the existing engineering s
 
 1. Install the CLI and run its interactive setup once.
 2. Select the coding agents to integrate. Detect installed clients and offer them as defaults.
-3. Open a project normally in a selected client. Its native global instructions or lifecycle integration discover the project and offer onboarding before the first development task.
+3. Open a project normally in a selected client. Codex, Claude Code and Antigravity have a read-only startup hook when jq is installed and trusted; OpenCode uses global instructions. The active agent offers onboarding before the first development task.
 4. Accept, decline, or defer. Declining must persist per project; deferring must not interrupt the current task.
 5. On acceptance, offer a single optional free-form input: "Describe your project, paste requirements, or provide paths to specifications and tests. Leave blank for automatic discovery."
 6. Derive the project name from explicit requirements or the directory basename. Inspect actual manifests, lockfiles, tests, and decisions before proposing a stack. Ask only material unresolved questions.
 7. Present the proposed profile and file changes, apply the existing onboarding protocol, then resume the original user task. Record completion only after the protocol's completion criteria are met; unresolved gates remain visible.
 8. In an initialized project, apply its local rules. When a newer kit is installed, offer reconciliation without replacing project-owned content or repeatedly prompting for a deferred version.
+
+Run `agentik refresh` after updating the package. Managed skills are refreshed only when their recorded content is unchanged; custom skills remain intact. The completion gate rejects unfilled canonical project placeholders in addition to requiring verification.
 
 ## Ownership and state
 
