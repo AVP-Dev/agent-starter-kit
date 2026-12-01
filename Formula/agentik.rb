@@ -5,6 +5,7 @@ class Agentik < Formula
   license "MIT"
   depends_on "bash"
   depends_on "git"
+  depends_on "jq"
 
   def install
     libexec.install "AGENTS.md", ".gitignore", "docs", "scripts", "distribution"
@@ -17,7 +18,7 @@ class Agentik < Formula
   end
 
   def caveats
-    "Run agentik setup to select your coding agents. Existing instructions are preserved."
+    "Run agentik setup to select your coding agents. After an upgrade, run agentik refresh."
   end
 
   test do
