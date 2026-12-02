@@ -152,5 +152,5 @@ For a new project, choose tools to fit its needs and verify supported versions. 
 ---
 
 <div align="center">
-<sub>AVPdev · Software Development &amp; Automation · <a href="https://avpdev.com/">avpdev.com</a></sub>
+<sub>AVPdev · Software Development &amp; Automation · <a href="https://apps.avpdev.com/">AVP-Dev Apps</a> · <a href="https://avpdev.com/">avpdev.com</a></sub>
 </div>
